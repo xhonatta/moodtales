@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<div class="home-wrapper">
+  <div class="bg-particles">
+    <div class="particle" *ngFor="let p of [1,2,3,4,5,6,7,8,9,10,11,12]"></div>
+  </div>
+
+  <div class="home-container">
+    <header class="hero">
+      <div class="logo-badge">✦ IA Narrativa</div>
+      <h1 class="title">Mood<span class="accent">Tales</span></h1>
+      <p class="subtitle">Crie histórias únicas com inteligência artificial.<br>Você escolhe o gênero. A IA tece o destino.</p>
+    </header>
+
+    <section class="setup-card">
+      <div class="step">
+        <label class="step-label"><span class="step-num">01</span> Escolha o gênero</label>
+        <div class="genre-grid">
+          <button
+            *ngFor="let genre of genres"
+            class="genre-btn"
+            [class.active]="selectedGenre === genre.id"
+            (click)="selectGenre(genre.id)">
+            <span class="genre-emoji">{{ genre.emoji }}</span>
+            <span class="genre-label">{{ genre.label }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="step">
+        <label class="step-label"><span class="step-num">02</span> Seu personagem</label>
+        <input
+          type="text"
+          class="input-field"
+          placeholder="Ex: Uma detetive corajosa chamada Luna..."
+          [(ngModel)]="character"
+          maxlength="120" />
+      </div>
+
+      <div class="step">
+        <label class="step-label"><span class="step-num">03</span> O cenário</label>
+        <input
+          type="text"
+          class="input-field"
+          placeholder="Ex: Uma cidade vitoriana envolta em névoa..."
+          [(ngModel)]="scenario"
+          maxlength="120" />
+      </div>
+
+      <button
+        class="start-btn"
+        [disabled]="!character.trim() || !scenario.trim()"
+        (click)="startStory()">
+        <span>Começar a história</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </section>
+
+    <footer class="home-footer">
+      Powered by <strong>Ollama + LLaMA 3</strong> · Projeto Acadêmico
+    </footer>
+  </div>
+</div>
